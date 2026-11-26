@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -169,6 +169,30 @@ const destinationDetails = {
     note: "Scuba diving is subject to operator availability, weather and sea conditions. Confirm the price, inclusions and safety requirements before booking."
   },
 
+
+  "gokarna": {
+    title: "Discover Gokarna",
+    subtitle: "Beautiful beaches, coastal trails and a relaxed seaside escape",
+    category: "BEACH DESTINATION",
+    location: "Gokarna, Uttara Kannada, Karnataka",
+    duration: "Destination highlight",
+    image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1600",
+    gallery: [
+      "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1200",
+      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200"
+    ],
+    description: "Gokarna is a coastal town in Karnataka known for its beaches, scenic coastal walks and laid-back atmosphere. Add it to your coastal Karnataka plans and check local travel and activity arrangements before your visit.",
+    highlights: [
+      "Explore Gokarna town and its coastal atmosphere.",
+      "Visit popular beaches such as Om Beach and Kudle Beach.",
+      "Enjoy coastal walks and scenic viewpoints where conditions allow.",
+      "Check local transport and activity availability before travelling."
+    ],
+    activities: ["Beach visits", "Coastal walks", "Photography", "Explore Gokarna town"],
+    note: "This Gokarna destination page is an informational highlight. It is not currently included in the dated 20–23 November 2026 itinerary below."
+  },
+
   "netrani-island": {
     title: "Netrani Island Adventure",
     subtitle: "Explore the underwater world of the Arabian Sea",
@@ -309,6 +333,110 @@ function WhatsAppButton({ title = "Coastal Karnataka Weekend Escape" }) {
   );
 }
 
+
+/* =========================================
+   DESTINATION CAROUSEL
+========================================= */
+
+const featuredDestinations = [
+  {
+    title: "Murudeshwar Coastal Escape",
+    label: "MURUDESHWAR",
+    subtitle: "TEMPLE • OCEAN • ADVENTURE",
+    image: itinerary[1].image,
+    slug: "murudeshwar"
+  },
+  {
+    title: "Gokarna Beach Escape",
+    label: "GOKARNA",
+    subtitle: "BEACHES • COASTAL TRAILS",
+    image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1200",
+    slug: "gokarna"
+  },
+  {
+    title: "Honnavar Backwater Escape",
+    label: "HONNAVAR",
+    subtitle: "BACKWATERS • MANGROVES",
+    image: itinerary[2].image,
+    slug: "honnavar"
+  }
+];
+
+function DestinationCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = featuredDestinations[activeIndex];
+
+  const showSlide = (index) => {
+    const nextIndex =
+      (index + featuredDestinations.length) % featuredDestinations.length;
+    setActiveIndex(nextIndex);
+  };
+
+  return (
+    <section className="destination-showcase" id="destinations">
+      <div className="showcase-heading">
+        <span>EXPLORE WITH TRIPNEST</span>
+        <h2>Find your next adventure.</h2>
+        <p>Pick a destination. Meet your travel crew.</p>
+      </div>
+
+      <div
+        className="showcase-slider"
+        style={{ "--showcase-image": `url("${active.image}")` }}
+      >
+        <div className="showcase-background" />
+        <Link
+          className="destination-poster"
+          to={`/destinations/${active.slug}`}
+          style={{ backgroundImage: `url("${active.image}")` }}
+          aria-label={`Explore ${active.title}`}
+        >
+          <div className="poster-content">
+            <div className="poster-heading"><span className="poster-label">{active.label}</span><span className="poster-subtitle">{active.subtitle}</span></div>
+            <div className="poster-info">
+              <h3>{active.title}</h3>
+              <span>Explore the trip →</span>
+            </div>
+          </div>
+        </Link>
+      </div>
+
+      <div className="showcase-thumbnails">
+        {featuredDestinations.map((destination, index) => (
+          <button
+            key={destination.slug}
+            type="button"
+            className={`showcase-thumb ${index === activeIndex ? "active" : ""}`}
+            style={{ backgroundImage: `url("${destination.image}")` }}
+            onClick={() => showSlide(index)}
+            aria-label={`Show ${destination.title}`}
+            aria-pressed={index === activeIndex}
+          />
+        ))}
+      </div>
+
+      <div className="showcase-controls">
+        <button
+          type="button"
+          onClick={() => showSlide(activeIndex - 1)}
+          aria-label="Previous destination"
+        >
+          ←
+        </button>
+        <span>{activeIndex + 1} / {featuredDestinations.length}</span>
+        <button
+          type="button"
+          onClick={() => showSlide(activeIndex + 1)}
+          aria-label="Next destination"
+        >
+          →
+        </button>
+      </div>
+    </section>
+  );
+}
+
+
 /* =========================================
    HOMEPAGE
 ========================================= */
@@ -341,8 +469,8 @@ function HomePage() {
             <span className="hero-tag">TRIPNEST FEATURED EXPERIENCE</span>
             <h1>Coastal Karnataka<br />Weekend Escape</h1>
             <p>
-              Discover Murudeshwar, experience the beauty of
-              Honnavar and enjoy the beaches of Kumta.
+              Discover Murudeshwar, explore Gokarna and experience the
+              backwaters and coastal beauty of Honnavar.
             </p>
 
             <div className="hero-meta">
@@ -356,6 +484,9 @@ function HomePage() {
             </a>
           </div>
         </section>
+
+        {/* DESTINATION CAROUSEL */}
+        <DestinationCarousel />
 
         {/* ROUTE */}
         <section className="route-section" id="package">
@@ -818,6 +949,7 @@ function DetailPage() {
             {[
               { slug: "murudeshwar", name: "Murudeshwar", image: itinerary[1].image },
               { slug: "honnavar", name: "Honnavar", image: itinerary[2].image },
+              { slug: "gokarna", name: "Gokarna", image: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=900" },
               { slug: "kumta", name: "Kumta", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900" },
               { slug: "netrani-island", name: "Netrani Island", image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=900" }
             ]
